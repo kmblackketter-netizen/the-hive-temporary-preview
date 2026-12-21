@@ -328,7 +328,137 @@ html.js .choice-section-jumps{display:grid!important;padding:0;grid-template-col
   <script src="/_sdk/d44f5e0fd5063d99.data_sdk.js" type="text/javascript" integrity="sha512-fBLEtg2fmejJnKf5BFBq8nKjE18yD6tcctr7bkphZK8unNZ3BNffTqTcGrNqUJwV1/Pf15/8Taz2b1hZWOiH6A=="></script>
   <script src="/_sdk/45a7f96a088333ab.editing_sdk.js" type="text/javascript" integrity="sha512-tVlORsJ73KOR/LfWgsq5bRiRliWDTXSgkZaP2B7rzD0ldfCg/kkBshVQfcvFXq8yJOsuNTKFhqFOeN8KKP4vNg=="></script>
   <script src="/_sdk/8c0bcf9a2044e029.resizing_sdk.js" type="text/javascript" integrity="sha512-4WcpdBh0fVQl8z7bm4g4dWfREUngICA2Zd49rtr3/PaKJ4YGDWJ3UVRa1RNpFdw8vOW8Ox1Yx8TzrGU1C0cQxg=="></script>
- </head>
+ <style id="market-corkboard-preview">
+/* Browse Rewards corkboard. Keep the catalog's markup and behavior intact. */
+#market--browse .a171-catalog {
+  padding: clamp(.55rem, 1.5vw, 1.1rem);
+}
+#market--browse #market-categories {
+  gap: .5rem;
+  margin-block: .65rem !important;
+}
+#market--browse #market-categories button {
+  flex: 1 1 7rem;
+  min-height: 44px !important;
+  border-radius: .75rem .75rem .35rem .35rem;
+  text-align: center;
+  justify-content: center;
+}
+#market--browse #market-categories button[aria-pressed="true"] {
+  background: #563524;
+  border-color: #563524;
+  color: #fff8e9;
+  box-shadow: 0 3px 0 #be8b58;
+}
+#market--browse #catalog-count {
+  margin-block: .6rem .45rem;
+}
+#market--browse #catalog-items {
+  background-color: #bb8654;
+  background-image:
+    radial-gradient(ellipse at 25% 34%, #58351c66 0 .8px, transparent 1.7px),
+    radial-gradient(ellipse at 72% 64%, #fff0be92 0 1px, transparent 2px),
+    radial-gradient(ellipse at 45% 74%, #8c563682 0 1.1px, transparent 2.2px),
+    linear-gradient(160deg, #edbe8080, #87543155);
+  background-size: 6px 9px, 13px 11px, 17px 19px, auto;
+  border: clamp(5px, 1vw, 11px) ridge #875331;
+  border-radius: .65rem;
+  box-shadow: inset 0 2px 13px #49291970, 0 5px 10px #43281031;
+  padding: clamp(.6rem, 2vw, 1.4rem);
+  gap: clamp(.65rem, 1.8vw, 1.4rem) !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(175px, 100%), 1fr)) !important;
+  align-items: stretch;
+}
+#market--browse #catalog-items .a200-product {
+  --note: #fff9e8;
+  --pin-light: #ffb294;
+  --pin-mid: #b54735;
+  --pin-dark: #752a20;
+  position: relative;
+  justify-self: stretch;
+  max-width: none;
+  color: #33251f;
+  background: linear-gradient(155deg, #ffffff67, transparent 55%), var(--note);
+  border: 1px solid #4e2b2440;
+  border-radius: .24rem .42rem .29rem .38rem;
+  padding: 1.52rem .75rem .7rem !important;
+  box-shadow: 2px 5px 1px #56322336, 3px 8px 13px #4b2a2850;
+}
+#market--browse #catalog-items .a200-product:nth-of-type(3n + 2) {
+  --note: #f5ead9;
+  --pin-light: #9de5da;
+  --pin-mid: #38796f;
+  --pin-dark: #22574d;
+}
+#market--browse #catalog-items .a200-product:nth-of-type(3n) {
+  --note: #fff1cb;
+  --pin-light: #ffe591;
+  --pin-mid: #b78320;
+  --pin-dark: #835311;
+}
+#market--browse #catalog-items .a200-product::before {
+  top: .38rem;
+  width: .86rem;
+  height: .86rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 23%, var(--pin-light), var(--pin-mid) 52%, var(--pin-dark));
+  box-shadow: 1px 2px 1px #2f1b1780, 2px 4px 4px #38201e55;
+  pointer-events: none;
+}
+#market--browse #catalog-items .market-photo {
+  background: #fffdf8;
+  border: 4px solid #fffdf8;
+  outline: 1px solid #a4866d77;
+  border-radius: .24rem;
+  box-shadow: 0 2px 4px #4b2d2429;
+  max-height: 165px;
+}
+#market--browse #catalog-items h4 {
+  color: inherit;
+  margin: .42rem 0 .2rem;
+  line-height: 1.24;
+}
+#market--browse #catalog-items .market-price {
+  color: #633617;
+  margin: .08rem 0 .5rem;
+  font-size: .98em;
+  font-weight: 800;
+}
+#market--browse #catalog-items .a200-product button {
+  background: #523626;
+  border-color: #523626;
+  color: #fff9ec;
+  font-weight: 700;
+  border-radius: .45rem;
+}
+#market--browse #catalog-items .a200-product button:hover {
+  background: #6d452c;
+}
+#market--browse #catalog-items .market-card-details summary {
+  color: #4f3528;
+  padding-block: .25rem;
+}
+#market--browse #catalog-items :is(button, summary):focus-visible,
+#market--browse #market-categories button:focus-visible {
+  outline: 3px solid #145d5a;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  #market--browse #catalog-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #market--browse #catalog-items .a200-product {
+    padding-inline: .48rem !important;
+  }
+  #market--browse #catalog-items .market-photo {
+    max-height: 125px;
+  }
+}
+@media (max-width: 350px) {
+  #market--browse #catalog-items { grid-template-columns: 1fr !important; }
+}
+</style>
+</head>
  <body>
   <a class="skip" href="#main" onclick="const h=document.querySelector('.is-active h2');if(h){h.focus();h.scrollIntoView({block:'start'});return false}">Skip to content</a>
   <header>
